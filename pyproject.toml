@@ -1,0 +1,9 @@
+[project]
+name = "VoiceFlow"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["PySide6-Essentials>=6.7,<7", "sounddevice", "webrtcvad-wheels", "numpy", "sherpa-onnx", "faster-whisper", "onnxruntime", "sentencepiece", "kaldi-native-fbank", "keyboard"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

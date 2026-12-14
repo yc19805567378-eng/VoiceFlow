@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "hotkey": {
+    "toggle": "ctrl+shift+space"
+  },
+  "vad": {
+    "silence_ms": 800,
+    "pre_roll_ms": 300,
+    "min_speech_ms": 250,
+    "max_segment_ms": 15000,
+    "mode": 2
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "frame_ms": 30,
+    "microphone": null,
+    "denoise": false
+  },
+  "injection": {
+    "mode": "paste",
+    "restore_clipboard": true
+  },
+  "asr": {
+    "model": null,
+    "language": "auto",
+    "threads": 2,
+    "qwen_device": "auto",
+    "speech_profile": "balanced",
+    "speech_profiles": [
+      {
+        "id": "fast",
+        "name": "响应优先",
+        "silence_ms": 500,
+        "pre_roll_ms": 300,
+        "min_speech_ms": 250,
+        "max_segment_ms": 6000,
+        "vad_mode": 2
+      },
+      {
+        "id": "balanced",
+        "name": "均衡",
+        "silence_ms": 800,
+        "pre_roll_ms": 300,
+        "min_speech_ms": 250,
+        "max_segment_ms": 15000,
+        "vad_mode": 2
+      },
+      {
+        "id": "accurate",
+        "name": "准确率优先",
+        "silence_ms": 1000,
+        "pre_roll_ms": 300,
+        "min_speech_ms": 250,
+        "max_segment_ms": 15000,
+        "vad_mode": 2
+      }
+    ],
+    "itn": true
+  },
+  "feedback": {
+    "master_volume": 0.7,
+    "mute_all": false,
+    "events": {
+      "start": {
+        "enabled": true,
+        "kind": "preset",
+        "preset": "rise",
+        "file": "",
+        "duration_ms": 80,
+        "volume": 0.35
+      },
+      "stop": {
+        "enabled": true,
+        "kind": "preset",
+        "preset": "fall",
+        "file": "",
+        "duration_ms": 80,
+        "volume": 0.3
+      },
+      "sentence": {
+        "enabled": false,
+        "kind": "preset",
+        "preset": "tick",
+        "file": "",
+        "duration_ms": 30,
+        "volume": 0.2
+      },
+      "error": {
+        "enabled": true,
+        "kind": "preset",
+        "preset": "low",
+        "file": "",
+        "duration_ms": 180,
+        "volume": 0.45
+      },
+      "model_loaded": {
+        "enabled": false,
+        "kind": "preset",
+        "preset": "soft",
+        "file": "",
+        "duration_ms": 100,
+        "volume": 0.3
+      }
+    }
+  },
+  "hud": {
+    "enabled": true,
+    "x": null,
+    "y": null,
+    "opacity": 0.92,
+    "blur": true,
+    "theme": "dark",
+    "auto_hide_ms": 2500,
+    "hide_fullscreen": false,
+    "mouse_passthrough": false,
+    "exclude_capture": false,
+    "history_visible": false
+  },
+  "ui": {
+    "autostart": false,
+    "notifications": true,
+    "reduce_motion": false
+  }
+}
