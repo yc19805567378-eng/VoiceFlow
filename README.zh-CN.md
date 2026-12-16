@@ -1,24 +1,28 @@
-# VoiceFlow
+# VoiceFlow · Windows 离线语音输入
 
-面向 Windows 的离线中文语音输入工具。常驻托盘，连续监听，通过 WebRTC VAD 自动断句，调用本地语音模型识别，并将结果输入当前焦点应用。
+[下载 v0.99 测试版（R46）](https://github.com/yc19805567378-eng/VoiceFlow/releases/tag/R46) · [安装与常见问题](docs/windows.zh-CN.md) · [English](README.md)
 
-**个人自用项目，随手开源，Preview 阶段。** 不提供私人定制、响应时限或免费客服。欢迎提供能复现的问题，维护者按时间和兴趣酌情修复。无具体问题和复现步骤的功能许愿可能关闭。
+把光标放在聊天框、文档或 AI 助手的输入框里，按 **Ctrl + Shift + Space** 开口说。停顿一下，上一句就会开始识别。你可以接着说下一句，文字会按顺序填入。再按一次结束，最后一句也会处理。
 
-## Windows 下载
+## 第一次用，下载这两个包
 
-[下载 v0.1.0-preview 源码 ZIP](https://github.com/yc19805567378-eng/VoiceFlow/archive/refs/tags/v0.1.0-preview.zip) · [查看 Releases](https://github.com/yc19805567378-eng/VoiceFlow/releases) · [Windows 便携版指南](docs/windows.zh-CN.md) · [English](README.md)
+**Windows 10 / 11 x64** · [① 核心程序](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-core.zip) ＋ [② SenseVoice 模型](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-SenseVoice.zip)，合计约 466 MiB。两个 ZIP 解压到**同一个文件夹**，双击 `VoiceFlow.exe`，从右下角托盘打开设置。CPU 即可运行，免装 Python。
 
-**当前公开的是 Python 源码预览版，没有可直接运行的 EXE。** GitHub 自动生成的 `Source code (zip)` 和 `Code → Download ZIP` 均为源码。R46 便携包已通过本机 CPU/CUDA 测试，但第三方二进制再分发审核尚未完成，因此 EXE、模型和 GPU 运行库暂未上传。Windows 首次使用和未来分包方式见[便携版指南](docs/windows.zh-CN.md)。
+习惯用 Qwen3-ASR？第二个包换成 [Qwen3-ASR](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-Qwen3-ASR.zip)。两个模型可以共存，想用 NVIDIA 加速时再按[选包表](docs/windows.zh-CN.md)补对应的 GPU 包。
 
-## 功能
+## 日常怎么用
 
-- Windows 10/11 x64 托盘程序，可配置全局快捷键及悬浮 HUD。
-- 16 kHz 连续采音，WebRTC VAD 自动断句，后台队列按序识别。
-- 本地 SenseVoice、Whisper ONNX、Faster-Whisper 和受支持的 Qwen3-ASR 导出模型。
-- 可选 CPU/CUDA 路由、显存压力回退、个人纠错词库、离线行业词包与麦克风降噪。
-- 通过 Windows 原生剪贴板或 Unicode 输入文本。游戏和反作弊环境仅尽力兼容。
+- **给 AI 助手口述长需求**。想一段说一段，按自己的说话节奏调整停顿时间，保存为预设。
+- **写文档、回消息**。同一个快捷键就能用，常写错的人名和术语可以加入个人纠错词典。桌面空间紧张时，按 **Ctrl + Alt + H** 收成悬浮球。
+- **断网时继续输入**。模型装好后，录音和识别在本机完成。手动更新行业词库或开启定时更新时会访问词包来源。
 
-程序不向 VoiceFlow 服务上传录音或转写文本。只有用户手动更新或启用定时更新行业词包时，程序才访问词库来源。模型和第三方资源各自适用其授权条款。
+| 停顿多久算一句 | 选模型、语言和推理设备 |
+| --- | --- |
+| ![自动断句的均衡预设与波形](docs/images/expanded.png) | ![离线识别设置](docs/images/asr.png) |
+
+## Python 源码预览版
+
+仓库里的 Python 源码与上方 R46 原生便携版分别提供。以下步骤供源码开发使用。
 
 ## 运行条件
 

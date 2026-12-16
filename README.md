@@ -1,26 +1,28 @@
-# VoiceFlow
+# VoiceFlow · Offline Chinese voice typing for Windows
 
-Offline-first Chinese voice typing for Windows. VoiceFlow listens continuously, splits speech with WebRTC VAD, runs local ASR, and types results into the focused application.
+[简体中文](README.zh-CN.md) · [Download v0.99 Beta (R46)](https://github.com/yc19805567378-eng/VoiceFlow/releases/tag/R46) · [Setup and troubleshooting](docs/windows.md)
 
-**Personal project · Preview release · No custom support or service guarantee.** Reproducible bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Place the cursor in a chat, document or AI prompt. Press **Ctrl + Shift + Space** and speak. Pause to send a sentence for local recognition and keep talking while it processes. Text appears in order. Press the shortcut again to finish the last sentence and stop.
 
-[Windows download guide](docs/windows.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/yc19805567378-eng/VoiceFlow/releases)
+## Start with two downloads
 
-## Windows downloads
+**Windows 10 / 11 x64** · [1. Core](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-core.zip) + [2. SenseVoice](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-SenseVoice.zip) (about 466 MiB total). Extract both ZIPs into **one folder**, run `VoiceFlow.exe` and open settings from the system tray. A CPU is enough. The portable build runs without Python.
 
-The [v0.1.0-preview source archive](https://github.com/yc19805567378-eng/VoiceFlow/archive/refs/tags/v0.1.0-preview.zip) is currently public. It does not contain a ready-to-run Windows executable. R46 portable packages passed local CPU/CUDA tests, but third-party redistribution review is incomplete, so the EXE and model/runtime archives have not been published. See the [Windows guide](docs/windows.md) for package choices and first-run steps.
+Prefer Qwen? Choose [Qwen3-ASR](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-Qwen3-ASR.zip) for the second download. Both models can share a folder. For optional NVIDIA acceleration, see the [package guide](docs/windows.md).
 
-## What it does
+## Everyday use
 
-- Windows 10/11 x64 tray app with a configurable global shortcut and a floating HUD.
-- Continuous 16 kHz microphone capture, WebRTC VAD sentence boundaries, ordered local recognition.
-- Local backends for SenseVoice, Whisper ONNX, Faster-Whisper, and supported Qwen3-ASR exports.
-- Optional CPU/CUDA routing, GPU pressure fallback, personal corrections, searchable offline term packs, and opt-in microphone noise reduction.
-- Native Unicode/clipboard text injection. Compatibility varies by target application.
+- **Dictate longer prompts.** Pause between thoughts and save a preset that matches your speaking pace.
+- **Switch between apps.** Use the same shortcut across editors and chats. Keep recurring name and terminology fixes in a personal dictionary. Press **Ctrl + Alt + H** to shrink the recorder to a floating ball.
+- **Work offline.** Audio and speech recognition stay on your PC. Manual or scheduled terminology updates contact the selected dictionary source.
 
-VoiceFlow connects to the network only when a user requests an industry term-pack update or enables scheduled updates. Microphone audio and recognized text are not sent to VoiceFlow-operated services. Model licenses and behavior are separate from the VoiceFlow source license.
+| Adjust pauses between sentences | Choose a local model and device |
+| --- | --- |
+| ![Sentence timing preset](docs/images/expanded.png) | ![Offline recognition settings](docs/images/asr.png) |
 
-## Source-preview requirements
+## Python source preview
+
+The repository contains the Python preview. The native R46 portable build is distributed separately.
 
 - Windows 10 or 11, x64.
 - Python 3.11.x for running from source. Python 3.14 is not supported by the locked WebRTC VAD dependency.

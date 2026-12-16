@@ -1,0 +1,5 @@
+6b18f5f107fbc4aade6b3efd0d78634ff1759c5fff63449a6f7d065f2cae7562  VoiceFlow-R46-core.zip
+1de4d17e51021aa80fec5b0e9c75876cdc205efe42d4238c7b3dcfbd322d4cef  VoiceFlow-R46-GPU-Qwen3-ASR.zip
+c1eb864b492f4618a1d41433e9fa4a79974583c4a85839a117220a18a051f002  VoiceFlow-R46-GPU-SenseVoice.zip
+121a0be67417a152728a952dc93c52c7d78ef39f3193487247d73fc2f9abb9a2  VoiceFlow-R46-Qwen3-ASR.zip
+f74a1f8c064a1c527515abc3616a3d2cdd040def0238e895ad414c2eba754cbc  VoiceFlow-R46-SenseVoice.zip
