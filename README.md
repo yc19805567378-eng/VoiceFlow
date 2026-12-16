@@ -4,7 +4,11 @@ Offline-first Chinese voice typing for Windows. VoiceFlow listens continuously, 
 
 **Personal project · Preview release · No custom support or service guarantee.** Reproducible bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[简体中文](README.zh-CN.md) · [Releases](https://github.com/yc19805567378-eng/VoiceFlow/releases)
+[Windows download guide](docs/windows.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/yc19805567378-eng/VoiceFlow/releases)
+
+## Windows downloads
+
+The [v0.1.0-preview source archive](https://github.com/yc19805567378-eng/VoiceFlow/archive/refs/tags/v0.1.0-preview.zip) is currently public. It does not contain a ready-to-run Windows executable. R46 portable packages passed local CPU/CUDA tests, but third-party redistribution review is incomplete, so the EXE and model/runtime archives have not been published. See the [Windows guide](docs/windows.md) for package choices and first-run steps.
 
 ## What it does
 
@@ -16,7 +20,7 @@ Offline-first Chinese voice typing for Windows. VoiceFlow listens continuously, 
 
 VoiceFlow connects to the network only when a user requests an industry term-pack update or enables scheduled updates. Microphone audio and recognized text are not sent to VoiceFlow-operated services. Model licenses and behavior are separate from the VoiceFlow source license.
 
-## Requirements
+## Source-preview requirements
 
 - Windows 10 or 11, x64.
 - Python 3.11.x for running from source. Python 3.14 is not supported by the locked WebRTC VAD dependency.

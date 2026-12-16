@@ -4,6 +4,12 @@
 
 **个人自用项目，随手开源，Preview 阶段。** 不提供私人定制、响应时限或免费客服。欢迎提供能复现的问题，维护者按时间和兴趣酌情修复。无具体问题和复现步骤的功能许愿可能关闭。
 
+## Windows 下载
+
+[下载 v0.1.0-preview 源码 ZIP](https://github.com/yc19805567378-eng/VoiceFlow/archive/refs/tags/v0.1.0-preview.zip) · [查看 Releases](https://github.com/yc19805567378-eng/VoiceFlow/releases) · [Windows 便携版指南](docs/windows.zh-CN.md) · [English](README.md)
+
+**当前公开的是 Python 源码预览版，没有可直接运行的 EXE。** GitHub 自动生成的 `Source code (zip)` 和 `Code → Download ZIP` 均为源码。R46 便携包已通过本机 CPU/CUDA 测试，但第三方二进制再分发审核尚未完成，因此 EXE、模型和 GPU 运行库暂未上传。Windows 首次使用和未来分包方式见[便携版指南](docs/windows.zh-CN.md)。
+
 ## 功能
 
 - Windows 10/11 x64 托盘程序，可配置全局快捷键及悬浮 HUD。
