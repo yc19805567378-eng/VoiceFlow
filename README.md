@@ -1,14 +1,22 @@
 # VoiceFlow · Offline Chinese voice typing for Windows
 
+**v0.99 Beta (R46)** · A Windows desktop app with **C++20 native audio and speech-recognition components** alongside a Python/PySide6 desktop layer.
+
 [简体中文](README.zh-CN.md) · [Download v0.99 Beta (R46)](https://github.com/yc19805567378-eng/VoiceFlow/releases/tag/R46) · [Setup and troubleshooting](docs/windows.md)
 
 Place the cursor in a chat, document or AI prompt. Press **Ctrl + Shift + Space** and speak. Pause to send a sentence for local recognition and keep talking while it processes. Text appears in order. Press the shortcut again to finish the last sentence and stop.
 
 ## Start with two downloads
 
-**Windows 10 / 11 x64** · [1. Core](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-core.zip) + [2. SenseVoice](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-SenseVoice.zip) (about 466 MiB total). Extract both ZIPs into **one folder**, run `VoiceFlow.exe` and open settings from the system tray. A CPU is enough. The portable build runs without Python.
+**Windows 10 / 11 x64** · [1. Core](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-core.zip) + [2. SenseVoice](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-SenseVoice.zip) (about 466 MiB total). Extract both ZIPs into **one folder**, run `VoiceFlow.exe` and open settings from the system tray. A CPU is enough. The portable build runs without a separately installed Python environment.
 
 Prefer Qwen? Choose [Qwen3-ASR](https://github.com/yc19805567378-eng/VoiceFlow/releases/download/R46/VoiceFlow-R46-Qwen3-ASR.zip) for the second download. Both models can share a folder. For optional NVIDIA acceleration, see the [package guide](docs/windows.md).
+
+## What is native C++
+
+R46 is a hybrid application, not a full C++ rewrite. C++20 native components handle selected audio and SenseVoice recognition paths. The desktop UI and control layer use Python/PySide6, and Qwen3-ASR plus some other model backends continue to use their existing runtimes. The portable download bundles what it needs, so end users do not need to install Python.
+
+The tracked source preview in this repository is the earlier Python application. It is **not the complete, build-matched source tree for the R46 release**. The Python-heavy language chart describes those tracked files and should not be read as the implementation-language breakdown of the R46 binary. A sanitized, reproducible R46 source/build package is not currently published in this repository.
 
 ## Everyday use
 
@@ -19,16 +27,6 @@ Prefer Qwen? Choose [Qwen3-ASR](https://github.com/yc19805567378-eng/VoiceFlow/r
 | Adjust pauses between sentences | Choose a local model and device |
 | --- | --- |
 | ![Sentence timing preset](docs/images/expanded.png) | ![Offline recognition settings](docs/images/asr.png) |
-
-## Python source preview
-
-The repository contains the Python preview. The native R46 portable build is distributed separately.
-
-- Windows 10 or 11, x64.
-- Python 3.11.x for running from source. Python 3.14 is not supported by the locked WebRTC VAD dependency.
-- A supported local model placed by the user in `models/`. No model weights are included or fetched automatically.
-
-Read the [Chinese setup guide](README.zh-CN.md) for model layouts, CUDA notes, tests, and packaging.
 
 ## Project boundaries
 
